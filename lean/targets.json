@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131018-16BC-DasAshniSangeethaMixedPowerExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed order $n$, power $k$, and parameter $\\alpha$, determine the minimum and maximum of $\\lambda_\\alpha(G^k)$ over connected graphs $G$ of order $n$, and classify every graph attaining either value. In particular, does the path remain a minimizer for small positive $\\alpha$ when $k\\ge 3$, and how do the extremizers depend on $\\alpha$?\n\nProve or disprove the following classification. If $P_n$ is the $n$-vertex path, then\n$$\\lambda_\\alpha(P_n^k)\\le \\lambda_\\alpha(G^k)\\le n-1.$$\nThe lower bound is attained exactly when $n\\le k+1$ or $G\\cong P_n$. The upper bound is attained exactly when every pair of vertices has distance at most $k$ in $G$. The path and the complete graph $K_n$ attain the respective bounds. These two classes of extremizers are independent of $\\alpha$ throughout $0\\le\\alpha<1$. When $n\\le k+1$, every connected graph of order $n$ attains both bounds.",
+          "title": "Das–Ashni–Sangeetha Question 5.1 on Nikiforov spectral extrema of graph powers",
+          "value": "The result gives the least and greatest Nikiforov eigenvalues of distance powers at each order and classifies the extremizers throughout the parameter interval in Question 5.1."
+        },
+        "zh": {
+          "statement": "给定阶数 $n$、幂指数 $k$ 和参数 $\\alpha$，求 $\\lambda_\\alpha(G^k)$ 在所有 $n$ 阶连通图 $G$ 上的最小值与最大值，并刻画达到各极值的全部图。特别地，当 $k\\ge 3$ 且 $\\alpha$ 为较小的正数时，路径是否仍取最小值？极值图如何依赖于 $\\alpha$？\n\n证明或否证以下刻画。设 $P_n$ 为 $n$ 阶路径图，则\n$$\\lambda_\\alpha(P_n^k)\\le \\lambda_\\alpha(G^k)\\le n-1.$$\n下界取等当且仅当 $n\\le k+1$ 或 $G\\cong P_n$。上界取等当且仅当 $G$ 中任意两点的距离均不超过 $k$。路径图和完全图 $K_n$ 分别达到下界和上界。在整个 $0\\le\\alpha<1$ 区间上，两类极值图均与 $\\alpha$ 无关。当 $n\\le k+1$ 时，所有 $n$ 阶连通图同时达到两个界。",
+          "title": "Das–Ashni–Sangeetha 第 5.1 问：图幂的 Nikiforov 谱极值",
+          "value": "该结果确定了每个阶数下图幂的最大 Nikiforov 特征值所能取得的最小值和最大值，并刻画第 5.1 问的整个参数区间上的极值图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joyentanuj Das",
+          "Anto Jerrin Ashni R",
+          "Sangeetha C"
+        ],
+        "locator": "Section 5, Question 5.1, printed p. 17. The graph power is defined in Section 1, pp. 1–2, and the Nikiforov matrix in Section 2.1, p. 3. Corollary 2.4(2) in Section 2.3, p. 4, characterizes complete powers.",
+        "path": "README.md",
+        "prior_credit": "Das, Ashni, and Sangeetha state Question 5.1 in Section 5. Their Theorem 1.1 gives the minimum and equality cases at $\\alpha=0$. They credit Chen, Li, Wang, and Meng [3] with the graph-square case. The TrureTuring declaration D5.S3.Combinatorics.SpectralGraph.MixedPowerExtrema.result gives both bounds and both equality classifications over the full parameter interval.\n\nDas、Ashni 和 Sangeetha 在第 5 节提出第 5.1 问，并在定理 1.1 给出 $\\alpha=0$ 时的最小值和取等条件。原文将图平方情形归功于 Chen、Li、Wang 和 Meng [3]。TrureTuring 声明 D5.S3.Combinatorics.SpectralGraph.MixedPowerExtrema.result 给出整个参数区间上的两个界及各自的取等条件。",
+        "revision": "8cb7b3580504571515f5275bd78851806dac1e3d",
+        "sha256": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489"
+      },
+      "state": "preparing",
+      "target_digest": "b55f862b0978e4f102dc7e5eee5908bdf2e9dcc7eedca9a0885a7a89c3fe0060"
+    }
+  }
 }
