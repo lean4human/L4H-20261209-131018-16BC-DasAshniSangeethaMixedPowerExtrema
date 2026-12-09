@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G$ is finite, simple, undirected, and connected, with order $n\\ge 1$. The power $k\\ge 1$ is an integer and $\\alpha$ is real with $0\\le\\alpha<1$.",
+      "id": "domain",
+      "lean_fragment": "∀ (n k : ℕ), 0 < n → 1 ≤ k → ∀ (α : ℝ), 0 ≤ α → α < 1 →\n    ∀ (G : SimpleGraph (Fin n)), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $G^k$, distinct vertices are adjacent exactly when their shortest-path distance in $G$ is at most $k$.",
+      "id": "graph-power",
+      "lean_fragment": "Adj u v := u ≠ v ∧ G.edist u v ≤ (k : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $H$, $A(H)$ denotes the adjacency matrix and $\\operatorname{Deg}(H)$ the diagonal degree matrix.",
+      "id": "nikiforov-matrix",
+      "lean_fragment": "α • G.degMatrix ℝ + (1 - α) • G.adjMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda_\\alpha(H)$ for the largest eigenvalue of the real symmetric matrix $A_\\alpha(H)=\\alpha\\operatorname{Deg}(H)+(1-\\alpha)A(H)$.",
+      "id": "largest-eigenvalue",
+      "lean_fragment": "sSup (spectrum ℝ (DasAshniSangeetha.mixedMatrix (DasAshniSangeetha.graphPower G k) α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lambda_\\alpha(P_n^k)\\le \\lambda_\\alpha(G^k)\\le n-1.$$",
+      "id": "two-bounds",
+      "lean_fragment": "(topValue (pathGraph n) ≤ topValue G) ∧\n        (topValue G ≤ (n : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower bound is attained exactly when $n\\le k+1$ or $G\\cong P_n$.",
+      "id": "minimum-equality",
+      "lean_fragment": "(topValue G = topValue (pathGraph n) ↔ n ≤ k + 1 ∨ Nonempty (pathGraph n ≃g G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The upper bound is attained exactly when every pair of vertices has distance at most $k$ in $G$.",
+      "id": "maximum-equality",
+      "lean_fragment": "(topValue G = (n : ℝ) - 1 ↔ ∀ u v, G.dist u v ≤ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path and the complete graph $K_n$ attain the respective bounds.",
+      "id": "attainment",
+      "lean_fragment": "      let topValue := fun H : SimpleGraph (Fin n) => DasAshniSangeetha.largestPowerEigenvalue H k α\n      ((topValue (pathGraph n) ≤ topValue G) ∧\n        (topValue G ≤ (n : ℝ) - 1) ∧\n        (topValue G = topValue (pathGraph n) ↔ n ≤ k + 1 ∨ Nonempty (pathGraph n ≃g G)) ∧\n        (topValue G = (n : ℝ) - 1 ↔ ∀ u v, G.dist u v ≤ k)) ∧\n      topValue (⊤ : SimpleGraph (Fin n)) = (n : ℝ) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These two classes of extremizers are independent of $\\alpha$ throughout $0\\le\\alpha<1$.",
+      "id": "parameter-independence",
+      "lean_fragment": "∀ (α : ℝ), 0 ≤ α → α < 1 →\n    ∀ (G : SimpleGraph (Fin n)), G.Connected →\n      let topValue := fun H : SimpleGraph (Fin n) => DasAshniSangeetha.largestPowerEigenvalue H k α\n      ((topValue (pathGraph n) ≤ topValue G) ∧\n        (topValue G ≤ (n : ℝ) - 1) ∧\n        (topValue G = topValue (pathGraph n) ↔ n ≤ k + 1 ∨ Nonempty (pathGraph n ≃g G)) ∧\n        (topValue G = (n : ℝ) - 1 ↔ ∀ u v, G.dist u v ≤ k)) ∧\n      topValue (⊤ : SimpleGraph (Fin n)) = (n : ℝ) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $n\\le k+1$, every connected graph of order $n$ attains both bounds.",
+      "id": "complete-power-range",
+      "lean_fragment": "(topValue G = topValue (pathGraph n) ↔ n ≤ k + 1 ∨ Nonempty (pathGraph n ≃g G)) ∧\n        (topValue G = (n : ℝ) - 1 ↔ ∀ u v, G.dist u v ≤ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8cb7b3580504571515f5275bd78851806dac1e3d",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the minimum as the powered-path value, the maximum as n − 1, and all equality cases at each order, power, and parameter in the question.",
+      "credit": "Joyentanuj Das, Anto Jerrin Ashni R, and Sangeetha C pose Question 5.1 and establish the adjacency minimum in Theorem 1.1. They cite Chen, Li, Wang, and Meng for graph squares. TrureTuring supplies the fixed full-interval theorem.",
+      "motivation": "The path gives opposite extrema for the adjacency and distance spectral radii of powers in the paper. Question 5.1 asks how the largest eigenvalue changes when the degree term is mixed with adjacency.",
+      "statement": "For each fixed order $n$, power $k$, and parameter $\\alpha$, determine the minimum and maximum of $\\lambda_\\alpha(G^k)$ over connected graphs $G$ of order $n$, and classify every graph attaining either value. In particular, does the path remain a minimizer for small positive $\\alpha$ when $k\\ge 3$, and how do the extremizers depend on $\\alpha$?\n\nProve or disprove the following classification. If $P_n$ is the $n$-vertex path, then\n$$\\lambda_\\alpha(P_n^k)\\le \\lambda_\\alpha(G^k)\\le n-1.$$\nThe lower bound is attained exactly when $n\\le k+1$ or $G\\cong P_n$. The upper bound is attained exactly when every pair of vertices has distance at most $k$ in $G$. The path and the complete graph $K_n$ attain the respective bounds. These two classes of extremizers are independent of $\\alpha$ throughout $0\\le\\alpha<1$. When $n\\le k+1$, every connected graph of order $n$ attains both bounds.",
+      "title": "Das–Ashni–Sangeetha Question 5.1 on Nikiforov spectral extrema of graph powers"
+    },
+    "zh": {
+      "contribution": "目标给出每个允许的阶数、幂指数和参数下的最小值与最大值，证明两者能达到，并刻画全部取等情形。",
+      "credit": "Joyentanuj Das、Anto Jerrin Ashni R 和 Sangeetha C 提出第 5.1 问，并在定理 1.1 证明邻接谱半径的最小值及取等情形。图平方情形由原文归功于 Chen、Li、Wang 和 Meng。全区间分类引用 TrureTuring 的固定声明。",
+      "motivation": "论文证明路径图幂分别达到邻接谱半径的最小值和距离谱半径的最大值。第 5.1 问考察邻接矩阵与度矩阵混合后的最大特征值及极值图。",
+      "statement": "给定阶数 $n$、幂指数 $k$ 和参数 $\\alpha$，求 $\\lambda_\\alpha(G^k)$ 在所有 $n$ 阶连通图 $G$ 上的最小值与最大值，并刻画达到各极值的全部图。特别地，当 $k\\ge 3$ 且 $\\alpha$ 为较小的正数时，路径是否仍取最小值？极值图如何依赖于 $\\alpha$？\n\n证明或否证以下刻画。设 $P_n$ 为 $n$ 阶路径图，则\n$$\\lambda_\\alpha(P_n^k)\\le \\lambda_\\alpha(G^k)\\le n-1.$$\n下界取等当且仅当 $n\\le k+1$ 或 $G\\cong P_n$。上界取等当且仅当 $G$ 中任意两点的距离均不超过 $k$。路径图和完全图 $K_n$ 分别达到下界和上界。在整个 $0\\le\\alpha<1$ 区间上，两类极值图均与 $\\alpha$ 无关。当 $n\\le k+1$ 时，所有 $n$ 阶连通图同时达到两个界。",
+      "title": "Das–Ashni–Sangeetha 第 5.1 问：图幂的 Nikiforov 谱极值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131018-16BC-DasAshniSangeethaMixedPowerExtrema",
+  "review_scope": {
+    "boundary_cases": "Positive order includes the connected singleton, k = 1 is the original graph, and α = 0 is the adjacency specialization. The cutoff n ≤ k + 1 is inclusive and α = 1 is outside Question 5.1.",
+    "correspondence": {
+      "conclusion": "Both bounds, both bidirectional equality classifications and the complete-graph value together give the extrema, their attainment and the dependence of the classes on α.",
+      "correspondence": "The bound and equality clauses use the same graph power, matrix and extremal eigenvalue as Question 5.1. Complete powers match the all-pairs distance condition by Corollary 2.4(2).",
+      "definitions": "Section 1 defines graph powers using the shortest-path distance of distinct vertices. Section 2.1 defines the real mixed degree and adjacency matrix and its greatest eigenvalue.",
+      "hypotheses": "The Lean target uses positive finite order, positive integral power, connected simple graphs and the real interval 0 ≤ α < 1, matching the source domain.",
+      "reviewer": "site-review-PQsjT1X9KSSav_YWNVe2qYlczsGOQiepFNPFdZbTS8c",
+      "scope": "The frozen proposition formalizes the proposed full answer to Question 5.1. Questions 5.2 through 5.5 have separate objectives and are located at printed pages 17–18.",
+      "source_statement": "In arXiv:2611.29397v1, Section 5, Question 5.1, printed page 17, the authors ask for minimizing and maximizing graphs at fixed order, power and parameter, with particular attention to the path and α."
+    },
+    "dependencies": "The frozen file defines its graph power, mixed matrix and largest eigenvalue from Mathlib. The existing proof links its real spectrum to mixedTop at the fixed TrureTuring revision.",
+    "domains": "SimpleGraph on Fin n represents finite simple undirected graphs of order n. Connectivity ensures finite graph distances, and the adjacent distinct vertices of the power use the same distance bound.",
+    "nonvacuity": "For every permitted order the path and complete graph are connected. They witness the minimum and maximum respectively, including the case when the bounds coincide.",
+    "preparer": "site-publication-8cb7b3580504571515f5275bd78851806dac1e3d",
+    "reviewer": "site-review-PQsjT1X9KSSav_YWNVe2qYlczsGOQiepFNPFdZbTS8c",
+    "source_sha256": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489",
+    "target_digest": "b55f862b0978e4f102dc7e5eee5908bdf2e9dcc7eedca9a0885a7a89c3fe0060"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joyentanuj Das",
+      "Anto Jerrin Ashni R",
+      "Sangeetha C"
+    ],
+    "locator": "Section 5, Question 5.1, printed p. 17. The graph power is defined in Section 1, pp. 1–2, and the Nikiforov matrix in Section 2.1, p. 3. Corollary 2.4(2) in Section 2.3, p. 4, characterizes complete powers.",
+    "path": "README.md",
+    "prior_credit": "Das, Ashni, and Sangeetha state Question 5.1 in Section 5. Their Theorem 1.1 gives the minimum and equality cases at $\\alpha=0$. They credit Chen, Li, Wang, and Meng [3] with the graph-square case. The TrureTuring declaration D5.S3.Combinatorics.SpectralGraph.MixedPowerExtrema.result gives both bounds and both equality classifications over the full parameter interval.\n\nDas、Ashni 和 Sangeetha 在第 5 节提出第 5.1 问，并在定理 1.1 给出 $\\alpha=0$ 时的最小值和取等条件。原文将图平方情形归功于 Chen、Li、Wang 和 Meng [3]。TrureTuring 声明 D5.S3.Combinatorics.SpectralGraph.MixedPowerExtrema.result 给出整个参数区间上的两个界及各自的取等条件。",
+    "revision": "8cb7b3580504571515f5275bd78851806dac1e3d",
+    "sha256": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489"
+  },
+  "source_digest": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489",
+  "sources": {
+    "README.md": {
+      "sha256": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\nopen SimpleGraph\n\n/-- The distance power joins distinct vertices at distance at most `k`. -/\nnoncomputable def DasAshniSangeetha.graphPower {V : Type*} (G : SimpleGraph V) (k : ℕ) : SimpleGraph V where\n  Adj u v := u ≠ v ∧ G.edist u v ≤ (k : ℕ∞)\n  symm.symm u v h := ⟨h.1.symm, by simpa only [G.edist_comm] using h.2⟩\n  loopless.irrefl u h := h.1 rfl\n\n/-- The Nikiforov matrix of a finite simple graph. -/\nnoncomputable def DasAshniSangeetha.mixedMatrix {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (α : ℝ) : Matrix V V ℝ :=\n  letI : DecidableRel G.Adj := Classical.decRel _\n  α • G.degMatrix ℝ + (1 - α) • G.adjMatrix ℝ\n\n/-- The largest real eigenvalue of the matrix of the distance power on a nonempty vertex set. -/\nnoncomputable def DasAshniSangeetha.largestPowerEigenvalue {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) (α : ℝ) : ℝ :=\n  sSup (spectrum ℝ (DasAshniSangeetha.mixedMatrix (DasAshniSangeetha.graphPower G k) α))\n\n/-- Question 5.1, including both extremal values and all equality cases. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 1 ≤ k → ∀ (α : ℝ), 0 ≤ α → α < 1 →\n    ∀ (G : SimpleGraph (Fin n)), G.Connected →\n      let topValue := fun H : SimpleGraph (Fin n) => DasAshniSangeetha.largestPowerEigenvalue H k α\n      ((topValue (pathGraph n) ≤ topValue G) ∧\n        (topValue G ≤ (n : ℝ) - 1) ∧\n        (topValue G = topValue (pathGraph n) ↔ n ≤ k + 1 ∨ Nonempty (pathGraph n ≃g G)) ∧\n        (topValue G = (n : ℝ) - 1 ↔ ∀ u v, G.dist u v ≤ k)) ∧\n      topValue (⊤ : SimpleGraph (Fin n)) = (n : ℝ) - 1\n",
+    "state": "preparing",
+    "target_digest": "b55f862b0978e4f102dc7e5eee5908bdf2e9dcc7eedca9a0885a7a89c3fe0060"
+  },
+  "target_id": "proposition"
+}
