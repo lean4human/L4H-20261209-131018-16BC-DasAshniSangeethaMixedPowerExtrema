@@ -24,6 +24,30 @@
           "value": "该结果确定了每个阶数下图幂的最大 Nikiforov 特征值所能取得的最小值和最大值，并刻画第 5.1 问的整个参数区间上的极值图。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive order includes the connected singleton, k = 1 is the original graph, and α = 0 is the adjacency specialization. The cutoff n ≤ k + 1 is inclusive and α = 1 is outside Question 5.1.",
+        "correspondence": {
+          "conclusion": "Both bounds, both bidirectional equality classifications and the complete-graph value together give the extrema, their attainment and the dependence of the classes on α.",
+          "correspondence": "The bound and equality clauses use the same graph power, matrix and extremal eigenvalue as Question 5.1. Complete powers match the all-pairs distance condition by Corollary 2.4(2).",
+          "definitions": "Section 1 defines graph powers using the shortest-path distance of distinct vertices. Section 2.1 defines the real mixed degree and adjacency matrix and its greatest eigenvalue.",
+          "hypotheses": "The Lean target uses positive finite order, positive integral power, connected simple graphs and the real interval 0 ≤ α < 1, matching the source domain.",
+          "reviewer": "site-review-PQsjT1X9KSSav_YWNVe2qYlczsGOQiepFNPFdZbTS8c",
+          "scope": "The frozen proposition formalizes the proposed full answer to Question 5.1. Questions 5.2 through 5.5 have separate objectives and are located at printed pages 17–18.",
+          "source_statement": "In arXiv:2611.29397v1, Section 5, Question 5.1, printed page 17, the authors ask for minimizing and maximizing graphs at fixed order, power and parameter, with particular attention to the path and α."
+        },
+        "dependencies": "The frozen file defines its graph power, mixed matrix and largest eigenvalue from Mathlib. The existing proof links its real spectrum to mixedTop at the fixed TrureTuring revision.",
+        "domains": "SimpleGraph on Fin n represents finite simple undirected graphs of order n. Connectivity ensures finite graph distances, and the adjacent distinct vertices of the power use the same distance bound.",
+        "evidence": {
+          "audit_sha256": "5e0da3b9a46180e8362fa04657045fad994970eea88bf19734aafc562c7fa992",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ead2eaabb97a2be721fe6a93d4d5189ca52153103da2f5f2b6ae3f8d33143c9"
+        },
+        "nonvacuity": "For every permitted order the path and complete graph are connected. They witness the minimum and maximum respectively, including the case when the bounds coincide.",
+        "preparer": "site-publication-8cb7b3580504571515f5275bd78851806dac1e3d",
+        "reviewer": "site-review-PQsjT1X9KSSav_YWNVe2qYlczsGOQiepFNPFdZbTS8c",
+        "source_sha256": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489",
+        "target_digest": "b55f862b0978e4f102dc7e5eee5908bdf2e9dcc7eedca9a0885a7a89c3fe0060"
+      },
       "source": {
         "authors": [
           "Joyentanuj Das",
@@ -36,7 +60,7 @@
         "revision": "8cb7b3580504571515f5275bd78851806dac1e3d",
         "sha256": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b55f862b0978e4f102dc7e5eee5908bdf2e9dcc7eedca9a0885a7a89c3fe0060"
     }
   }
