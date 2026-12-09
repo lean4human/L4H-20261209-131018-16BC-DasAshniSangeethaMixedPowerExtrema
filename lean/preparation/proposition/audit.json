@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binders include n = 1, k = 1 and α = 0. The strict upper parameter bound excludes α = 1 as in Question 5.1.",
+      "clause": "domain",
+      "conclusion": "All inequalities and equality classifications are asserted pointwise for exactly this graph class at each parameter choice.",
+      "definitions": "The vertex set Fin n has cardinality n and SimpleGraph gives a symmetric, irreflexive adjacency relation.",
+      "dependencies": "The finite labelled presentation represents each finite simple graph up to vertex relabelling, which preserves these matrices and distances.",
+      "hypotheses": "The hypotheses require positive order, positive integral power, 0 ≤ α, α < 1 and connectivity, with no degree or diameter restriction.",
+      "nonvacuity": "A complete graph on Fin n is connected for every positive n. The values k = 1 and α = 0 also supply admissible parameters.",
+      "quantifiers": "For each natural order and power and each admissible real parameter, every connected graph of that order is considered.",
+      "scope_and_credit": "The positive integer power comes from Section 1 and the connected order and half-open parameter interval from Question 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices give no edge even though their distance is zero. A pair at distance exactly k gives an edge.",
+      "clause": "graph-power",
+      "conclusion": "The two conjuncts give exactly a loopless edge between distinct vertices at distance at most k.",
+      "definitions": "The extended graph distance edist is the finite shortest-path distance on connected graphs. The inequality compares it with k.",
+      "dependencies": "The construction uses symmetry of edist and the inequality of vertices to give symmetry and irreflexivity.",
+      "hypotheses": "Within the target all base graphs being compared are connected, so their distances agree with the usual finite distances.",
+      "nonvacuity": "In the connected two-vertex graph each distinct pair meets the condition at every allowed power.",
+      "quantifiers": "The adjacency predicate tests every ordered pair of vertices of the original graph at the same power k.",
+      "scope_and_credit": "Section 1, printed pages 1–2, defines the graph power. Corollary 2.4(1) spells out its off-diagonal adjacency entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At α = 0 the matrix is the adjacency matrix. On one vertex both constituent matrices are zero.",
+      "clause": "nikiforov-matrix",
+      "conclusion": "Scalar multiplication and matrix addition give the degree term with coefficient α and the adjacency term with coefficient 1 − α.",
+      "definitions": "The degMatrix is diagonal with vertex degrees on its diagonal. The adjMatrix has the real adjacency entries.",
+      "dependencies": "The real degree and adjacency matrix operations in Mathlib use the same vertex indexing before and after forming the linear combination.",
+      "hypotheses": "The matrix definition uses finite vertices and decidable equality, with classical decidability supplied for adjacency.",
+      "nonvacuity": "For the complete two-vertex graph the diagonal degree entries are 1 and the off-diagonal adjacency entries are 1.",
+      "quantifiers": "For any finite vertex graph and each real α the formula gives one square matrix on the vertex set.",
+      "scope_and_credit": "Section 2.1 defines the Nikiforov matrix on a graph H and Question 5.1 applies it to H = G^k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex zero matrix has its greatest eigenvalue at zero, and α = 0 gives the ordinary adjacency case.",
+      "clause": "largest-eigenvalue",
+      "conclusion": "The finite nonempty real spectrum has a greatest element, so its supremum gives the largest algebraic eigenvalue.",
+      "definitions": "The spectrum is over the real scalars. For a finite real symmetric matrix it consists of the real eigenvalues.",
+      "dependencies": "Mathlib supplies the matrix spectrum. The fixed upstream mixedTop_isGreatest bridge identifies its greatest element for the proof.",
+      "hypotheses": "The degree matrix is diagonal and the adjacency matrix symmetric. Positive order makes the finite vertex set nonempty.",
+      "nonvacuity": "The connected one-vertex graph gives the singleton real spectrum consisting of zero for all admitted parameters.",
+      "quantifiers": "For each base graph, power and α the expression takes the supremum of the spectral values of that graph power matrix.",
+      "scope_and_credit": "Section 2.1 names this greatest eigenvalue and Question 5.1 uses it on graph powers of the same order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both bounds are zero. In the complete-power range the two bounds coincide by the equality clauses.",
+      "clause": "two-bounds",
+      "conclusion": "The powered path furnishes the lower value and the real number n − 1 bounds all candidate values above.",
+      "definitions": "The local function topValue maps each input graph to the largest mixed eigenvalue of its k-th power at α.",
+      "dependencies": "The pathGraph on Fin n has the order and edges of P_n. Casting n to the reals agrees with the eigenvalue codomain.",
+      "hypotheses": "The bounds use the common fixed order and parameters from the target binder and the connectivity of G.",
+      "nonvacuity": "The path and the complete graph exist at each positive order and realize the two values, so they are attained extrema.",
+      "quantifiers": "The two comparisons apply to each connected n-vertex graph and each allowed k and α.",
+      "scope_and_credit": "These bounds give numerical content to the two extrema sought in Question 5.1. The source Theorem 1.1 gives the α = 0 minimum and its equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = k + 1 the first disjunct holds. At n = k + 2 and above, the graph isomorphism is required.",
+      "clause": "minimum-equality",
+      "conclusion": "Equality at the minimum is equivalent to either being in the complete-power range or being isomorphic to the path.",
+      "definitions": "The inequality compares natural numbers and Nonempty of the graph isomorphism type expresses existence of an isomorphism.",
+      "dependencies": "Graph isomorphism is symmetric, so the written direction from pathGraph to G represents exactly G isomorphic to P_n.",
+      "hypotheses": "Only the outer domain restrictions apply. The small-order or path condition belongs to the equivalence.",
+      "nonvacuity": "The identity isomorphism of the path yields equality at every admitted order, including orders above k + 1.",
+      "quantifiers": "For every fixed allowed order, power and parameter the equivalence tests each connected graph for minimum attainment.",
+      "scope_and_credit": "The source Theorem 1.1 gives this classification at α = 0. The fixed TrureTuring result supplies the full-interval claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs at distance exactly k are permitted. Equal vertices have distance zero, so the one-vertex graph meets the condition.",
+      "clause": "maximum-equality",
+      "conclusion": "A graph attains the maximum n − 1 exactly when its k-th power is complete, expressed by the all-pairs distance bound.",
+      "definitions": "The natural graph distance G.dist is finite by connectedness and its all-pairs bound is equivalent to diameter at most k.",
+      "dependencies": "Corollary 2.4(2) identifies complete powers with the distance condition. The equivalence with spectral equality is a target obligation.",
+      "hypotheses": "The outer connectivity hypothesis makes the natural distance meaningful for every pair. Also k is at least one.",
+      "nonvacuity": "The complete base graph meets this bound for every allowed k. Other connected graphs can also have complete powers.",
+      "quantifiers": "For each connected graph in the domain the right side runs over all pairs of vertices of that same graph.",
+      "scope_and_credit": "Question 5.1 asks for all maximizers. The paper supplies the complete-power criterion and the fixed TrureTuring result supplies spectral equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the path and complete graph coincide. When n ≤ k + 1 both witnesses have complete powers.",
+      "clause": "attainment",
+      "conclusion": "The lower value is the value on the path itself, and the final conjunct explicitly sets the complete graph value to n − 1.",
+      "definitions": "The graph pathGraph n is the path P_n and the top element in SimpleGraph (Fin n) is the complete graph K_n.",
+      "dependencies": "Reflexivity at the path realizes the lower bound. The upper witness value occurs as an explicit target conjunct.",
+      "hypotheses": "Positive order gives both witnesses nonempty vertex sets, and both witnesses are connected on Fin n.",
+      "nonvacuity": "Each witness is a connected graph of the requested order, so the inequalities supply actual minimum and maximum values.",
+      "quantifiers": "The attaining graphs can be chosen for every positive n and they attain at every allowed k and α.",
+      "scope_and_credit": "Providing both witnesses answers the existence aspect of the extrema sought in Question 5.1. The fixed result and its complete-graph specialization match these obligations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes α = 0 and all smaller positive parameters of the question, including the case k ≥ 3.",
+      "clause": "parameter-independence",
+      "conclusion": "Both right-hand sides are independent of α, so the displayed equivalences identify the same extremizing graphs throughout the interval.",
+      "definitions": "Extremizer membership is given by the small-order or path condition for the minimum and the distance condition for the maximum.",
+      "dependencies": "The dependence claim follows directly from the two equivalences under the parameter binder. The minimum value may depend on α.",
+      "hypotheses": "The argument compares memberships only across parameters with 0 ≤ α < 1 and at the same n and k.",
+      "nonvacuity": "The connected path realizes the minimum and the complete graph realizes the maximum at any admissible parameter.",
+      "quantifiers": "For fixed order and power, each admitted α has the same minimum and maximum conditions for every connected graph.",
+      "scope_and_credit": "This is the proposed answer to the small-α and parameter-dependence questions in 5.1, supported by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both n = 1 and n = k + 1 are included. At n = k + 2 the path has endpoint distance k + 1.",
+      "clause": "complete-power-range",
+      "conclusion": "The small-order disjunct gives lower equality, and the distance bound gives upper equality for the same graph.",
+      "definitions": "The complete-power range means that any distance is at most n − 1, which is at most k under the size bound.",
+      "dependencies": "Apply both equality equivalences with the size bound and the finite connected distance estimate in Corollary 2.4(2).",
+      "hypotheses": "The distance estimate comes from a shortest simple path in a finite connected graph and applies also to the one-vertex case.",
+      "nonvacuity": "The complete graph witnesses the graph class at every positive order in this range, and its two extremal values coincide.",
+      "quantifiers": "For every permitted power and parameter at an order n ≤ k + 1, the claim applies to all connected n-vertex graphs.",
+      "scope_and_credit": "The paper already identifies the complete-power range in Corollary 2.4(2). The frozen target includes its spectral consequences through both equalities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ead2eaabb97a2be721fe6a93d4d5189ca52153103da2f5f2b6ae3f8d33143c9",
+  "repository": "lean4human/L4H-20261209-131018-16BC-DasAshniSangeethaMixedPowerExtrema",
+  "reviewer_operation": "site-review-PQsjT1X9KSSav_YWNVe2qYlczsGOQiepFNPFdZbTS8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.1 on printed page 17 asks for both extrema and all extremizing graphs for each order, power and 0 ≤ α < 1. The frozen text sets out a proposed classification, and the Lean target gives both value bounds and both directions of each equality criterion, with the path value and the explicit complete-graph value providing attainment. The equalities settle the small-α path question and parameter dependence because their graph conditions do not involve α. They also imply simultaneous equality when n ≤ k + 1 using Corollary 2.4(2). Sections 1 and 2.1 account for the power, mixed matrix and largest eigenvalue, and Questions 5.2–5.5 are separately located.",
+  "source_digest": "3867e117d3294ad444baa4a1c20fad68cc319527b046c3745a5d720b1362d489",
+  "target_id": "proposition"
+}
